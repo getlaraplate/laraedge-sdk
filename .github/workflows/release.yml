@@ -1,0 +1,17 @@
+name: Release
+
+# Checks version.toml and its CHANGELOG.md notes on every pull request. After a push to master, a version that has no
+# tag yet is tagged and published as a GitHub release by the reusable workflow of getlaraplate/.github. The stack's
+# scripts/version.sh writes both files in a release pull request; nobody creates a version tag by hand.
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+jobs:
+  release:
+    permissions:
+      contents: write
+    uses: getlaraplate/.github/.github/workflows/release.yml@main
+    with:
+      version-file: version.toml
