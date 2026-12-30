@@ -1,0 +1,2 @@
+# The release version of the SDK. The release workflow tags it, and scripts/version.sh of the stack writes it.
+version = "0.1.2"
